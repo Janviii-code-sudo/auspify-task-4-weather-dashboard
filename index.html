@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AtmosLive — Real-Time Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="dashboard">
+    <!-- Top Header & Search Bar -->
+    <header class="dash-header">
+      <div class="brand">
+        <span class="live-badge"><span class="dot"></span> Live REST API</span>
+        <h1>AtmosLive Weather</h1>
+      </div>
+
+      <div class="search-controls">
+        <form class="search-form" id="searchForm" novalidate>
+          <input
+            type="text"
+            id="cityInput"
+            placeholder="Search city (e.g. Kanpur, Mumbai, London)..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary" id="searchBtn">Search</button>
+        </form>
+
+        <button type="button" class="btn btn-secondary" id="geoBtn" title="Use Current Location">
+          📍 My Location
+        </button>
+
+        <div class="unit-toggle" role="group" aria-label="Temperature Unit">
+          <button type="button" class="unit-btn active" data-unit="C">°C</button>
+          <button type="button" class="unit-btn" data-unit="F">°F</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick City Chips -->
+    <div class="quick-cities" id="quickCities">
+      <span class="quick-label">Quick Lookup:</span>
+      <button type="button" class="city-chip" data-city="Kanpur">Kanpur</button>
+      <button type="button" class="city-chip" data-city="New Delhi">New Delhi</button>
+      <button type="button" class="city-chip" data-city="Bengaluru">Bengaluru</button>
+      <button type="button" class="city-chip" data-city="London">London</button>
+      <button type="button" class="city-chip" data-city="Tokyo">Tokyo</button>
+    </div>
+
+    <!-- Error / Validation Banner -->
+    <div class="alert-banner hidden" id="alertBanner" role="alert"></div>
+
+    <!-- Loading Skeleton -->
+    <div class="loader-box hidden" id="loaderBox">
+      <div class="spinner"></div>
+      <p>Fetching live meteorological telemetry...</p>
+    </div>
+
+    <!-- Main Weather Content -->
+    <main class="weather-grid" id="weatherContent">
+      <!-- Current Weather Hero Card -->
+      <section class="card current-card">
+        <div class="current-top">
+          <div>
+            <h2 id="cityName">Kanpur, India</h2>
+            <p class="meta-line" id="localTime">Updated just now</p>
+          </div>
+          <span class="weather-emoji" id="weatherIcon" aria-hidden="true">☀️</span>
+        </div>
+
+        <div class="temp-row">
+          <div class="temp-main" id="currentTemp">24°C</div>
+          <div class="condition-box">
+            <strong id="weatherDesc">Clear Sky</strong>
+            <span id="feelsLike">Feels like 23°C</span>
+          </div>
+        </div>
+
+        <div class="hi-lo-bar">
+          <span id="tempHigh">H: 27°C</span>
+          <span>•</span>
+          <span id="tempLow">L: 14°C</span>
+          <span>•</span>
+          <span id="coordsLabel">26.45°N, 80.33°E</span>
+        </div>
+      </section>
+
+      <!-- Atmospheric Metrics Grid -->
+      <section class="metrics-grid">
+        <div class="card metric-card">
+          <span class="metric-label">Humidity</span>
+          <strong class="metric-value" id="humidityVal">48%</strong>
+          <span class="metric-sub" id="humidityNote">Comfortable</span>
+        </div>
+
+        <div class="card metric-card">
+          <span class="metric-label">Wind Speed</span>
+          <strong class="metric-value" id="windVal">11 km/h</strong>
+          <span class="metric-sub" id="windDir">NW Breeze</span>
+        </div>
+
+        <div class="card metric-card">
+          <span class="metric-label">Surface Pressure</span>
+          <strong class="metric-value" id="pressureVal">1015 hPa</strong>
+          <span class="metric-sub">Sea-level equivalent</span>
+        </div>
+
+        <div class="card metric-card">
+          <span class="metric-label">Max UV Index</span>
+          <strong class="metric-value" id="uvVal">4.2</strong>
+          <span class="metric-sub" id="uvNote">Moderate</span>
+        </div>
+      </section>
+
+      <!-- 5-Day Forecast Strip -->
+      <section class="card forecast-card">
+        <div class="section-head">
+          <h3>5-Day Outlook</h3>
+          <span>Daily High / Low</span>
+        </div>
+        <div class="forecast-list" id="forecastList"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
